@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import { Events, LatestPosts } from "@/components/Sections";
+import { Gallery, LatestPosts } from "@/components/Sections";
 import { homeJsonLd, JsonLd } from "@/lib/seo";
 import { getSiteContent } from "@/lib/site";
-import { getPosts } from "@/lib/store";
+import { getPhotos, getPosts } from "@/lib/store";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 // The other menu items (About, Parliament, Press, …) each have their own page.
 export default async function Home() {
-  const [posts, content] = await Promise.all([getPosts(), getSiteContent()]);
+  const [posts, photos, content] = await Promise.all([getPosts(), getPhotos(), getSiteContent()]);
   return (
     <>
       <JsonLd data={homeJsonLd(content)} />
@@ -22,7 +22,7 @@ export default async function Home() {
       <main>
         <Hero />
         <LatestPosts posts={posts} />
-        <Events />
+        <Gallery photos={photos} />
       </main>
       <Footer />
     </>
